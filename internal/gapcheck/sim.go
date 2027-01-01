@@ -54,12 +54,12 @@ type event struct {
 
 // Links says which connections work in a region at a moment.
 type Links struct {
-	ServiceUp        bool
-	Traffic          bool
-	SDKToCollector   bool
+	ServiceUp         bool
+	Traffic           bool
+	SDKToCollector    bool
 	ExporterToBackend bool
-	MonitorToRegion  bool // prober, edge reports
-	MonitorToColl    bool // the monitor reads the collector's own metrics
+	MonitorToRegion   bool // prober, edge reports
+	MonitorToColl     bool // the monitor reads the collector's own metrics
 }
 
 func linksFor(t Truth, f Fault) Links {
