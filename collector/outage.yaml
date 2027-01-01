@@ -1,0 +1,30 @@
+# Scenario "outage": the backend stops answering for a while. Nothing else
+# changes. The OTLP/HTTP exporter keeps unsent exports in its sending queue
+# and retries; QUEUE_SIZE sets how many it may hold before it refuses more.
+# Used by e2e/outage_test.go to check what internal/gapcheck assumes about
+# a real collector: the queue is visible in its own metrics, replayed samples
+# keep their sample time, and refused exports are counted.
+exporters:
+  otlp_http/backend:
+    endpoint: http://127.0.0.1:${env:BACKEND_PORT}
+    encoding: json
+    compression: none
+    timeout: 2s
+    retry_on_failure:
+      enabled: true
+      initial_interval: 200ms
+      max_interval: 500ms
+      max_elapsed_time: 0     # keep retrying; the queue is the only limit
+    sending_queue:
+      enabled: true
+      num_consumers: 1        # one at a time, so the replay runs oldest first
+      queue_size: ${env:QUEUE_SIZE}
+processors:
+  batch: {timeout: 100ms}
+service:
+  telemetry:
+    metrics:
+      readers:
+        - pull: {exporter: {prometheus: {host: 127.0.0.1, port: "${env:COLLECTOR_METRICS_PORT}"}}}
+  pipelines:
+    metrics: {receivers: [otlp], processors: [batch], exporters: [otlp_http/backend]}
