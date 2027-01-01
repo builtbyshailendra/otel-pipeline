@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Did the service fail, or did the telemetry stop?</title>
+<style>
+  :root { --bg:#fbfbfa; --fg:#1d1d1b; --muted:#6b6b66; --line:#deddd8; --card:#fff;
+          --ok:#2f7d4f; --warn:#a86a00; --bad:#b3261e; --unk:#5b5b8f; --late:#c9a227; }
+  @media (prefers-color-scheme: dark) { :root { --bg:#161615; --fg:#ecebe6; --muted:#a3a29c; --line:#34332f; --card:#1f1f1d;
+          --ok:#5cc38a; --warn:#e3a33a; --bad:#f07167; --unk:#9d9ded; --late:#e0c15a; } }
+  * { box-sizing: border-box; }
+  body { margin:0; font:15px/1.5 system-ui, -apple-system, Segoe UI, sans-serif; background:var(--bg); color:var(--fg); }
+  main { max-width: 1060px; margin: 0 auto; padding: 24px 18px 60px; }
+  h1 { font-size: 24px; margin: 0 0 4px; }
+  p.lede { color: var(--muted); margin: 0 0 18px; max-width: 760px; }
+  .bar { display:flex; flex-wrap:wrap; gap:8px; align-items:center; margin: 12px 0; }
+  button, select { font: inherit; padding: 6px 10px; border:1px solid var(--line); background: var(--card); color: var(--fg); border-radius: 6px; cursor: pointer; }
+  button[aria-pressed="true"] { border-color: var(--fg); font-weight: 600; }
+  input[type=range] { flex: 1; min-width: 200px; }
+  .story { color: var(--muted); margin: 0 0 10px; }
+  .grid { display:grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 14px; }
+  .card { background: var(--card); border:1px solid var(--line); border-radius: 10px; padding: 14px; }
+  .card h2 { font-size: 16px; margin: 0 0 8px; display:flex; justify-content:space-between; }
+  .verdict { font-size: 20px; font-weight: 700; }
+  .v-healthy,.v-idle { color: var(--ok); } .v-telemetry_stale { color: var(--warn); }
+  .v-down,.v-failing { color: var(--bad); } .v-unknown { color: var(--unk); }
+  .views { display:grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 8px 0; font-size: 14px; }
+  .views dt { color: var(--muted); }
+  .views dd { margin: 0; font-weight: 600; }
+  .wrong { text-decoration: underline wavy var(--bad); }
+  ul.reasons { margin: 6px 0 0; padding-left: 18px; font-size: 14px; }
+  .ev { font-size: 13px; color: var(--muted); margin-top: 8px; }
+  .strip { display:flex; gap:2px; margin: 6px 0 2px; }
+  .strip span { flex:1; height: 16px; border-radius: 2px; background: var(--line); }
+  .strip span.on { background: var(--ok); } .strip span.late { background: var(--late); } .strip span.miss { background: transparent; border:1px dashed var(--bad); }
+  .strip span.now { outline: 2px solid var(--fg); }
+  .legend { font-size: 12px; color: var(--muted); }
+  table { border-collapse: collapse; width: 100%; font-size: 14px; margin-top: 8px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid var(--line); }
+  th { color: var(--muted); font-weight: 600; }
+  .clock { font-variant-numeric: tabular-nums; min-width: 92px; }
+  .fault { color: var(--bad); font-weight: 600; }
+  footer { color: var(--muted); font-size: 13px; margin-top: 24px; }
+</style>
+</head>
+<body>
+<main>
+  <h1>Did the service fail, or did the telemetry stop?</h1>
+  <p class="lede">An empty chart can mean no failures, no traffic or a broken exporter. This page replays six 40-minute runs of two regions with a fault in eu-west from minute 10 to 25. The careful status reads the telemetry and two observations from outside it: a canary call whose marker must come back through the pipeline, and the load balancer's own request counts. Simulated on a virtual clock; nothing here is production data.</p>
+
+  <div class="bar" id="picker" role="group" aria-label="Scenario"></div>
+  <p class="story" id="story"></p>
+  <div class="bar">
+    <button id="play" type="button">Play</button>
+    <input id="slider" type="range" min="0" value="0" aria-label="Time">
+    <span class="clock" id="clock"></span>
+  </div>
+
+  <div class="grid" id="regions"></div>
+
+  <div class="card" style="margin-top:14px">
+    <h2>Whole run, faulty region</h2>
+    <table id="measures"><thead><tr><th>Status page</th><th>Says it within</th><th>Healthy while it wasn't</th><th>False alarm</th></tr></thead><tbody></tbody></table>
+    <p class="legend" id="pipeline"></p>
+  </div>
+
+  <footer>Source: <code>internal/gapcheck</code>, <code>cmd/gapcheck</code>. Data: <code>results/gapcheck.json</code>.</footer>
+</main>
+<script src="gapcheck-data.js"></script>
+<script>
+(() => {
+  const D = window.GAPCHECK;
+  const el = (tag, cls, text) => { const e = document.createElement(tag); if (cls) e.className = cls; if (text != null) e.textContent = text; return e; };
+  const words = { healthy: "Healthy", idle: "Idle: no traffic", failing: "Failing", down: "Down", telemetry_stale: "Telemetry stopped, service serving", unknown: "Unknown" };
+  const viewNames = { careful: "Careful (this project)", telemetry_only: "Telemetry only, no data means unknown", naive: "Usual dashboard: no data, no alert", naive_with_age: "Usual dashboard plus an arrival-time staleness alert" };
+  let sc = 0, fi = 0, timer = null;
+  const slider = document.getElementById("slider");
+
+  const picker = document.getElementById("picker");
+  D.scenarios.forEach((s, i) => {
+    const b = el("button", null, s.name.replaceAll("_", " "));
+    b.type = "button";
+    b.addEventListener("click", () => { sc = i; fi = 0; stop(); render(); });
+    picker.append(b);
+  });
+
+  function mmss(t) { const m = Math.floor(t / 60), s = Math.floor(t % 60); return `${m}:${String(s).padStart(2, "0")}`; }
+  function fmtS(x) { return x < 0 ? "never" : `${Math.round(x)} s`; }
+
+  function render() {
+    const s = D.scenarios[sc];
+    [...picker.children].forEach((b, i) => b.setAttribute("aria-pressed", String(i === sc)));
+    document.getElementById("story").textContent = s.story;
+    slider.max = s.frames.length - 1;
+    slider.value = fi;
+    const f = s.frames[fi];
+    const inFault = f.t >= D.fault_from_minute * 60 && f.t < D.fault_to_minute * 60;
+    const clock = document.getElementById("clock");
+    clock.textContent = `minute ${mmss(f.t)}`;
+    clock.className = "clock" + (inFault ? " fault" : "");
+
+    const grid = document.getElementById("regions");
+    grid.replaceChildren();
+    for (const r of D.regions) {
+      const st = f.careful[r], want = f.expected[r];
+      const card = el("div", "card");
+      const h = el("h2"); h.append(el("span", null, r + (r === s.region ? " (fault here)" : "")));
+      card.append(h);
+      const v = el("div", `verdict v-${st.verdict}`, words[st.verdict]);
+      card.append(v);
+      const dl = el("dl", "views");
+      const add = (name, got) => { dl.append(el("dt", null, name)); dl.append(el("dd", `v-${got}` + (got !== want ? " wrong" : ""), words[got])); };
+      dl.append(el("dt", null, "What is true")); dl.append(el("dd", `v-${want}`, words[want]));
+      add(viewNames.telemetry_only, st.telemetry_only);
+      add(viewNames.naive, f.naive[r]);
+      add(viewNames.naive_with_age, f.naive_with_age[r]);
+      card.append(dl);
+      const ul = el("ul", "reasons");
+      (st.reasons || []).forEach(x => ul.append(el("li", null, x)));
+      card.append(ul);
+      const ev = [];
+      ev.push(`newest sample ${st.data_lag_s < 0 ? "none" : Math.round(st.data_lag_s) + " s old"}`);
+      ev.push(`newest canary through the pipeline ${st.canary_lag_s < 0 ? "none" : Math.round(st.canary_lag_s) + " s ago"}`);
+      ev.push(`canary call ${st.probe_ok == null ? "no fresh result" : (st.probe_ok ? "succeeded" : "failed")}`);
+      ev.push(`edge ${st.edge_total == null ? "no fresh count" : `${st.edge_total} requests, ${st.edge_errors} failed`}`);
+      ev.push(st.collector_seen ? `collector queue ${st.queue}, oldest ${Math.round(st.oldest_s)} s` : "collector's own metrics unreadable");
+      if (st.where) ev.push(`break: ${st.where}`);
+      card.append(el("div", "ev", ev.join(" · ")));
+
+      const mins = s.minutes[r], now = Math.floor(f.t / 60);
+      const strip = el("div", "strip");
+      strip.setAttribute("aria-label", "Data held for each minute after the run");
+      mins.forEach((m, i) => {
+        const c = m.on_time > 0 ? "on" : (m.late > 0 ? "late" : "miss");
+        const sp = el("span", c + (i === now ? " now" : ""));
+        sp.title = `minute ${i}: ${m.on_time} on time, ${m.late} late`;
+        strip.append(sp);
+      });
+      card.append(strip);
+      card.append(el("div", "legend", "After the run, per minute: green arrived on time, yellow arrived late, dashed never arrived."));
+      grid.append(card);
+    }
+
+    const tb = document.querySelector("#measures tbody");
+    tb.replaceChildren();
+    for (const view of ["careful", "telemetry_only", "naive", "naive_with_age"]) {
+      const m = s.measures[view][s.region];
+      const tr = el("tr");
+      tr.append(el("td", null, viewNames[view]));
+      tr.append(el("td", null, m.detection_s >= 0 ? fmtS(m.detection_s) : (m.left_healthy_s >= 0 ? `never; left healthy after ${fmtS(m.left_healthy_s)}` : "never")));
+      tr.append(el("td", null, fmtS(m.false_healthy_s)));
+      tr.append(el("td", null, fmtS(m.false_alarm_s)));
+      tb.append(tr);
+    }
+    const p = s.pipeline[s.region];
+    document.getElementById("pipeline").textContent =
+      `10-second exports in ${s.region}: ${p.on_time} on time, ${p.recovered_late} recovered late, ${p.lost} never arrived` +
+      (p.dropped_at_collector ? ` (${p.dropped_at_collector} dropped by the full collector queue)` : "") +
+      (s.replays_ignored[s.region] ? `. Replayed old exports ignored: ${s.replays_ignored[s.region]}.` : ".");
+  }
+
+  function stop() { clearInterval(timer); timer = null; document.getElementById("play").textContent = "Play"; }
+  document.getElementById("play").addEventListener("click", () => {
+    if (timer) return stop();
+    document.getElementById("play").textContent = "Pause";
+    timer = setInterval(() => {
+      const n = D.scenarios[sc].frames.length;
+      if (fi >= n - 1) return stop();
+      fi++; render();
+    }, 250);
+  });
+  slider.addEventListener("input", () => { fi = Number(slider.value); render(); });
+  const demo = D.scenarios.findIndex(s => s.name === "collector_disconnected");
+  sc = demo < 0 ? 0 : demo;
+  fi = 2 * (D.fault_from_minute - 1);
+  render();
+})();
+</script>
+</body>
+</html>
