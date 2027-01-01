@@ -1,0 +1,43 @@
+{
+ "large_queue": {
+  "queue_size": 1000,
+  "outage_s": 8,
+  "sent": 60,
+  "received": 60,
+  "duplicates": 0,
+  "lost": 0,
+  "refused_by_collector": 0,
+  "max_queue": 34,
+  "queue_after_drain": 0,
+  "max_lag_healthy_s": 0.083496668,
+  "max_lag_replayed_s": 8.655981462,
+  "sample_times_kept": true,
+  "replay_in_order": true,
+  "arrival_alert_fooled_s": 0.05,
+  "status_during_outage": "telemetry_stale",
+  "status_where": "collector to backend",
+  "status_said_down": false,
+  "status_healthy_again_s": 0.7
+ },
+ "note": "Real collector (OTLP/HTTP exporter, sending queue, retry) against a backend that answers 503 for 8 s. Exports every 250 ms.",
+ "small_queue": {
+  "queue_size": 5,
+  "outage_s": 8,
+  "sent": 60,
+  "received": 32,
+  "duplicates": 0,
+  "lost": 28,
+  "refused_by_collector": 28,
+  "max_queue": 5,
+  "queue_after_drain": 0,
+  "max_lag_healthy_s": 0.08613345,
+  "max_lag_replayed_s": 8.095562235,
+  "sample_times_kept": true,
+  "replay_in_order": true,
+  "arrival_alert_fooled_s": 0.2,
+  "status_during_outage": "telemetry_stale",
+  "status_where": "collector to backend",
+  "status_said_down": false,
+  "status_healthy_again_s": 0.3
+ }
+}

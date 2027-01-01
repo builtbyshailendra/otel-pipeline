@@ -45,7 +45,7 @@ An empty chart can mean no failures, no traffic or a broken exporter, and the on
 - **A canary** calls each region's service every 30 s from outside. The prober records whether the call worked, and the service records the canary's ID in its own telemetry, so the marker has to travel the whole pipeline to arrive.
 - **Edge counts**: the load balancer's requests and failures per region per minute, reported through a separate channel.
 
-A classifier reads the backend, the canary, the edge counts and the collector's own metrics (queue depth, age of the oldest queued sample, drops), and says one of: healthy, idle, failing, down, telemetry stopped while the service serves, or unknown. Three rules carry most of the weight:
+A classifier reads the backend, the canary, the edge counts and the collector's own metrics (queue depth and drops, plus the age of the oldest queued sample in the model; a real collector has no metric for that age), and says one of: healthy, idle, failing, down, telemetry stopped while the service serves, or unknown. Three rules carry most of the weight:
 
 - **Freshness is the newest sample time, never the newest arrival.** A replayed or late export fills in history but can't make a region look fresh, and a repeated sample is ignored.
 - **Down needs evidence from outside the pipeline**: failed canary calls, with refusals at the edge. Silence alone is never down.
@@ -77,13 +77,27 @@ What the recovery leaves, in 10-second exports for eu-west (ground truth from th
 
 After recovery the backend's minutes are shown three ways, on time, late or missing, so a late backfill never looks like data that was there all along, and a gap never looks like zero traffic.
 
-**What this is and isn't.** The pipeline is a model on a virtual clock in 1-second steps: the SDK's export interval and retry limit, the collector's bounded sending queue, the canary, the edge. The classifier is the real code, and it sees only what would reach a monitor. The same checks pass for 20 seeds (`runs_test.go`). It has not been run against the collector binary above, and the limits (45 s for data, 75 s for the canary) fit a 10 s export interval and would need tuning for another one.
+**What this is and isn't.** The pipeline is a model on a virtual clock in 1-second steps: the SDK's export interval and retry limit, the collector's bounded sending queue, the canary, the edge. The classifier is the real code, and it sees only what would reach a monitor. The same checks pass for 20 seeds (`runs_test.go`). The limits (45 s for data, 75 s for the canary) fit a 10 s export interval and would need tuning for another one.
+
+**Checked against the real collector.** `e2e/outage_test.go` runs the collector binary built above with an OTLP/HTTP exporter (`collector/outage.yaml`) against a small backend that answers 503 for 8 s, exports every 250 ms, and feeds what really arrived into the classifier with the limits scaled to match (1.2 s for data). Two runs, one with room in the queue and one with a queue of 5 (`results/outage.json`):
+
+| Queue | Sent | Arrived | Refused by the collector | Largest queue | Replayed lag | Status during the outage |
+|---|---|---|---|---|---|---|
+| 1000 | 60 | 60 | 0 | 32 | 8.2 s | telemetry stopped, break after the collector |
+| 5 | 60 | 33 | 27 | 5 | 8.1 s | telemetry stopped, break after the collector |
+
+- **The queue shows in the collector's own metrics** (`otelcol_exporter_queue_size`) and empties after the backend returns, so "the break is after the collector" rests on something a monitor can read.
+- **Replayed exports keep their sample time**, arrive oldest first, and none arrived twice.
+- **Refused exports are counted** (`otelcol_exporter_enqueue_failed_metric_points`), and the count equals what the backend never got: 27 and 27.
+- **The status never said down**, and was healthy again 0.1 to 0.3 s after the backend returned.
+- **Where the model and the collector differ:** the collector doesn't report the age of its oldest queued export, so on a real collector the status can show the queue depth and drops but not that age. The replay of 32 exports took well under a second, so an arrival-age alert was wrong for one 50 ms step here. The 242 s in the table above comes from an old success replayed on purpose, which this run doesn't try.
 
 Demo: `docs/gapcheck.html` (open it locally) plays each run minute by minute, with the careful status, what is true and the two dashboards side by side. Start with "collector disconnected": requests keep succeeding, the usual dashboard stays green, and the careful status changes to "telemetry stopped, service serving" after 46 s.
 
 ```bash
 go test ./internal/gapcheck          # classifier rules, six runs, 20 seeds, replay and recovery checks
 go run ./cmd/gapcheck -write         # regenerate results/gapcheck.json and the demo's data
+go test ./e2e -run Outage -v         # the backend outage against the real collector (about 40 s)
 ```
 
 ## Build log
