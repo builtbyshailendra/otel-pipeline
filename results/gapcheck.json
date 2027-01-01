@@ -1,0 +1,2563 @@
+{
+ "note": "Simulated on a virtual clock in 1-second steps; the demo page has a frame every 30 s. See internal/gapcheck.",
+ "seed": 2027,
+ "run_minutes": 40,
+ "fault_from_minute": 10,
+ "fault_to_minute": 25,
+ "regions": [
+  "eu-west",
+  "us-east"
+ ],
+ "scenarios": [
+  {
+   "name": "exporter_paused",
+   "story": "The collector can't reach the backend for 15 minutes. The service keeps serving.",
+   "region": "eu-west",
+   "during": "telemetry_stale",
+   "measures": {
+    "careful": {
+     "eu-west": {
+      "detection_s": 46,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 56,
+      "left_healthy_s": 46,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive_with_age": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 121,
+      "false_alarm_s": 0,
+      "wrong_s": 901,
+      "left_healthy_s": 121,
+      "clear_s": 1
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "telemetry_only": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 910,
+      "left_healthy_s": 46,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    }
+   },
+   "pipeline": {
+    "eu-west": {
+     "on_time": 150,
+     "recovered_late": 60,
+     "lost": 30,
+     "dropped_at_collector": 30
+    },
+    "us-east": {
+     "on_time": 240,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    }
+   },
+   "minutes": {
+    "eu-west": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ],
+    "us-east": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ]
+   },
+   "replays_ignored": {
+    "eu-west": 0,
+    "us-east": 0
+   },
+   "frames": null
+  },
+  {
+   "name": "service_stopped",
+   "story": "The service stops for 15 minutes. Clients keep calling and get refused.",
+   "region": "eu-west",
+   "during": "down",
+   "measures": {
+    "careful": {
+     "eu-west": {
+      "detection_s": 31,
+      "false_healthy_s": 31,
+      "false_alarm_s": 1,
+      "wrong_s": 41,
+      "left_healthy_s": 31,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive_with_age": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 121,
+      "false_alarm_s": 0,
+      "wrong_s": 910,
+      "left_healthy_s": 121,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "telemetry_only": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 910,
+      "left_healthy_s": 46,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    }
+   },
+   "pipeline": {
+    "eu-west": {
+     "on_time": 150,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    },
+    "us-east": {
+     "on_time": 240,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    }
+   },
+   "minutes": {
+    "eu-west": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ],
+    "us-east": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ]
+   },
+   "replays_ignored": {
+    "eu-west": 0,
+    "us-east": 0
+   },
+   "frames": null
+  },
+  {
+   "name": "zero_traffic",
+   "story": "Nobody calls the service for 15 minutes. Only the canary does.",
+   "region": "eu-west",
+   "during": "idle",
+   "measures": {
+    "careful": {
+     "eu-west": {
+      "detection_s": 64,
+      "false_healthy_s": 64,
+      "false_alarm_s": 0,
+      "wrong_s": 74,
+      "left_healthy_s": 64,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive_with_age": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "telemetry_only": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    }
+   },
+   "pipeline": {
+    "eu-west": {
+     "on_time": 180,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    },
+    "us-east": {
+     "on_time": 240,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    }
+   },
+   "minutes": {
+    "eu-west": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 2,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ],
+    "us-east": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ]
+   },
+   "replays_ignored": {
+    "eu-west": 0,
+    "us-east": 0
+   },
+   "frames": null
+  },
+  {
+   "name": "collector_disconnected",
+   "story": "The service can't reach the collector for 15 minutes while requests keep succeeding.",
+   "region": "eu-west",
+   "during": "telemetry_stale",
+   "measures": {
+    "careful": {
+     "eu-west": {
+      "detection_s": 46,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 47,
+      "left_healthy_s": 46,
+      "clear_s": 1
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive_with_age": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 121,
+      "false_alarm_s": 0,
+      "wrong_s": 901,
+      "left_healthy_s": 121,
+      "clear_s": 1
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "telemetry_only": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 901,
+      "left_healthy_s": 46,
+      "clear_s": 1
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    }
+   },
+   "pipeline": {
+    "eu-west": {
+     "on_time": 153,
+     "recovered_late": 4,
+     "lost": 83,
+     "dropped_at_collector": 0
+    },
+    "us-east": {
+     "on_time": 240,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    }
+   },
+   "minutes": {
+    "eu-west": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 1
+     },
+     {
+      "on_time": 3,
+      "late": 3
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ],
+    "us-east": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ]
+   },
+   "replays_ignored": {
+    "eu-west": 0,
+    "us-east": 0
+   },
+   "frames": null
+  },
+  {
+   "name": "monitors_lost",
+   "story": "The telemetry, the canary and the edge counts all go silent. The service is in fact fine.",
+   "region": "eu-west",
+   "during": "unknown",
+   "measures": {
+    "careful": {
+     "eu-west": {
+      "detection_s": 100,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 110,
+      "left_healthy_s": 46,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive_with_age": {
+     "eu-west": {
+      "detection_s": 121,
+      "false_healthy_s": 121,
+      "false_alarm_s": 0,
+      "wrong_s": 122,
+      "left_healthy_s": 121,
+      "clear_s": 1
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "telemetry_only": {
+     "eu-west": {
+      "detection_s": 46,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 56,
+      "left_healthy_s": 46,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    }
+   },
+   "pipeline": {
+    "eu-west": {
+     "on_time": 150,
+     "recovered_late": 60,
+     "lost": 30,
+     "dropped_at_collector": 30
+    },
+    "us-east": {
+     "on_time": 240,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    }
+   },
+   "minutes": {
+    "eu-west": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ],
+    "us-east": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ]
+   },
+   "replays_ignored": {
+    "eu-west": 0,
+    "us-east": 0
+   },
+   "frames": null
+  },
+  {
+   "name": "old_success_replayed",
+   "story": "The exporter is paused, and 5 minutes in, a batch of successes from minute 5 is delivered again.",
+   "region": "eu-west",
+   "during": "telemetry_stale",
+   "measures": {
+    "careful": {
+     "eu-west": {
+      "detection_s": 46,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 56,
+      "left_healthy_s": 46,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 900,
+      "false_alarm_s": 0,
+      "wrong_s": 900,
+      "left_healthy_s": -1,
+      "clear_s": 0
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "naive_with_age": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 242,
+      "false_alarm_s": 0,
+      "wrong_s": 901,
+      "left_healthy_s": 121,
+      "clear_s": 1
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    },
+    "telemetry_only": {
+     "eu-west": {
+      "detection_s": -1,
+      "false_healthy_s": 46,
+      "false_alarm_s": 0,
+      "wrong_s": 910,
+      "left_healthy_s": 46,
+      "clear_s": 10
+     },
+     "us-east": {
+      "detection_s": -1,
+      "false_healthy_s": 0,
+      "false_alarm_s": 0,
+      "wrong_s": 0,
+      "left_healthy_s": -1,
+      "clear_s": -1
+     }
+    }
+   },
+   "pipeline": {
+    "eu-west": {
+     "on_time": 150,
+     "recovered_late": 60,
+     "lost": 30,
+     "dropped_at_collector": 30
+    },
+    "us-east": {
+     "on_time": 240,
+     "recovered_late": 0,
+     "lost": 0,
+     "dropped_at_collector": 0
+    }
+   },
+   "minutes": {
+    "eu-west": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 6
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 0,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ],
+    "us-east": [
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 6,
+      "late": 0
+     },
+     {
+      "on_time": 5,
+      "late": 0
+     }
+    ]
+   },
+   "replays_ignored": {
+    "eu-west": 1,
+    "us-east": 0
+   },
+   "frames": null
+  }
+ ]
+}

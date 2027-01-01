@@ -22,6 +22,8 @@ jobs:
           go vet ./...
           go test -count=1 $(go list ./... | grep -v /e2e)
           (cd scrubprocessor && go test -count=1 ./...)
+      - name: empty-chart cases (stored results match a fresh run)
+        run: go run ./cmd/gapcheck -check
       - name: build the custom collector (OpenTelemetry Collector Builder)
         run: go tool builder --config collector/builder-config.yaml
       - name: end to end (head vs tail sampling, scrubbing, three scenarios)

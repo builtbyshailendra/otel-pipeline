@@ -35,6 +35,55 @@ loadgen ──traceparent──► checkout ──┐   (OTel Go SDK: traces, me
 go tool builder --config collector/builder-config.yaml   # builds collector/_build/otelcol-pipeline
 go test ./... && (cd scrubprocessor && go test ./...)     # unit tests
 go test ./e2e -v                                          # the three scenarios, ~40 s
+go run ./cmd/gapcheck                                     # empty-chart cases: service, traffic or telemetry?
+```
+
+## Did the service fail, or did the telemetry stop?
+
+An empty chart can mean no failures, no traffic or a broken exporter, and the on-call response is different for each. `internal/gapcheck` keeps the telemetry path as it is and adds two observations outside it:
+
+- **A canary** calls each region's service every 30 s from outside. The prober records whether the call worked, and the service records the canary's ID in its own telemetry, so the marker has to travel the whole pipeline to arrive.
+- **Edge counts**: the load balancer's requests and failures per region per minute, reported through a separate channel.
+
+A classifier reads the backend, the canary, the edge counts and the collector's own metrics (queue depth, age of the oldest queued sample, drops), and says one of: healthy, idle, failing, down, telemetry stopped while the service serves, or unknown. Three rules carry most of the weight:
+
+- **Freshness is the newest sample time, never the newest arrival.** A replayed or late export fills in history but can't make a region look fresh, and a repeated sample is ignored.
+- **Down needs evidence from outside the pipeline**: failed canary calls, with refusals at the edge. Silence alone is never down.
+- **When the telemetry, the canary and the edge counts are all silent, the answer is unknown**, never healthy and never down.
+
+Six 40-minute runs of two regions (`internal/gapcheck/scenarios.go`, written before the classifier), each with a 15-minute fault in eu-west. Each run compares this status with a usual dashboard, where no data raises no alert, and with that dashboard plus an alert on the age of the newest arrival:
+
+| Fault in eu-west | Must say | Says it within | Usual dashboard: healthy while it wasn't | With an arrival-age alert |
+|---|---|---|---|---|
+| Exporter can't reach the backend | telemetry stopped, service serving | 46 s | 900 s (all of it) | 121 s |
+| Service stopped | down | 31 s | 900 s | 121 s |
+| No traffic, canary only | idle | 64 s | 900 s | 900 s |
+| Service can't reach the collector (the demo) | telemetry stopped, service serving | 46 s | 900 s | 121 s |
+| Telemetry, canary and edge all silent | unknown | 100 s | 900 s | 121 s |
+| Exporter paused, and an old success replayed at minute 15 | telemetry stopped, service serving | 46 s | 900 s | **242 s**: the replay reset it |
+
+- **The careful status is healthy only while a fault is being detected**: at most 46 s in these runs, 64 s with no traffic (an edge minute has to end). It raises 1 s of false alarm in total, at the restart in the service-stopped run.
+- **The other region never changes**: after the first minute, us-east is right every second of every run, in every view.
+- **The replay changes nothing** in the careful status, second for second: the replayed export is ignored as a duplicate. The arrival-age alert goes back to healthy for two more minutes.
+- **The collector's own metrics say where the break is.** A growing queue means the break is after the collector. No readable metrics means the collector is unreachable. An empty queue with no data means the break is between the service and the collector.
+
+What the recovery leaves, in 10-second exports for eu-west (ground truth from the simulation):
+
+| Fault | Recovered, arrived late | Never arrived | Why |
+|---|---|---|---|
+| Exporter paused 15 min | 60 (10 min) | 30 (5 min) | the collector's queue holds 60 exports, then drops |
+| Service can't reach the collector | 4 | 83 | the SDK's exporter gives up after 60 s of retries |
+| Service stopped | 0 | 0 | nothing was produced; the edge counted 100% refusals |
+
+After recovery the backend's minutes are shown three ways, on time, late or missing, so a late backfill never looks like data that was there all along, and a gap never looks like zero traffic.
+
+**What this is and isn't.** The pipeline is a model on a virtual clock in 1-second steps: the SDK's export interval and retry limit, the collector's bounded sending queue, the canary, the edge. The classifier is the real code, and it sees only what would reach a monitor. The same checks pass for 20 seeds (`runs_test.go`). It has not been run against the collector binary above, and the limits (45 s for data, 75 s for the canary) fit a 10 s export interval and would need tuning for another one.
+
+Demo: `docs/gapcheck.html` (open it locally) plays each run minute by minute, with the careful status, what is true and the two dashboards side by side. Start with "collector disconnected": requests keep succeeding, the usual dashboard stays green, and the careful status changes to "telemetry stopped, service serving" after 46 s.
+
+```bash
+go test ./internal/gapcheck          # classifier rules, six runs, 20 seeds, replay and recovery checks
+go run ./cmd/gapcheck -write         # regenerate results/gapcheck.json and the demo's data
 ```
 
 ## Build log
